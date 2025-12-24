@@ -1,0 +1,19 @@
+<nav class="sticky top-22 space-y-2 [&_ul]:m-0 [&_ul]:list-none [&_ul_ul]:pl-4 [&_li]:mt-0 [&_li]:pt-2 [&_a]:inline-block [&_a]:no-underline [&_a]:transition-colors [&_a]:hover:text-foreground [&_a]:text-muted-foreground">
+  <h4 class="font-medium">On This Page</h4>      
+    <ul>
+    {% for item in toc %}
+      <li>
+        <a href="#{{ item.id }}">{{ item.name }}</a>
+        {% if item.children %}
+          <ul>
+            {% for sub_item in item.children %}
+              <li>
+                <a href="#{{ sub_item.id }}">{{ sub_item.name }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+</nav>

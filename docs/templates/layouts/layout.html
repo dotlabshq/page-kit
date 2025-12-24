@@ -1,0 +1,21 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+  <main class="mx-auto relative flex w-full max-w-screen-lg gap-10">
+    <div class="mx-auto w-full flex-1 max-w-screen-md">
+      {% block page_header %}{% endblock %}
+
+      <article class="pb-12 mt-8 content">
+        {% block page_content %}{{ content | safe }}{% endblock %}    
+      </article>
+    </div>
+
+    {% block toc %}{% endblock %}    
+  </main>
+{% endblock %}
+          
+
+
+
+
+

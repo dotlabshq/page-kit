@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "pagekit"
+version = "0.2.0"
+description = "Serve static sites directly from your repositories."
+authors = ["DotLabs Team <teams@dotlabs.dev>"]
+packages = [
+    { include = "pagekit" }
+]
+
+
+[tool.poetry.dependencies]
+python = "^3.14"
+fastapi = "^0.124.0"
+uvicorn = "^0.38.0"
+requests = "^2.32.5"
+markdown = "^3.10"
+python-multipart = "^0.0.20"
+jinja2 = "^3.1.6"
+cachetools = "^6.2.2"
+jinja2-lucide = "^0.1.1"
+python-frontmatter = "^1.1.0"
+pydantic-settings = "^2.12.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.2"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

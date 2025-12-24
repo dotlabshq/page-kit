@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('themeMode');
+        if (stored ? stored === 'dark'
+                   : matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+
+      const apply = dark => {
+        document.documentElement.classList.toggle('dark', dark);
+        try { localStorage.setItem('themeMode', dark ? 'dark' : 'light'); } catch (_) {}
+      };
+
+      document.addEventListener('basecoat:theme', (event) => {
+        const mode = event.detail?.mode;
+        apply(mode === 'dark' ? true
+             : mode === 'light' ? false
+             : !document.documentElement.classList.contains('dark'));
+      });
+    })();
+  </script>
+  
+  <script>
+    (function() {
+      try {
+        const storedTheme = localStorage.getItem('themeVariant');
+        if (storedTheme) document.documentElement.classList.add(`theme-${storedTheme}`);
+      } catch (event) {
+        console.error('Could not apply theme variant from localStorage', event);
+      }
+    })();
+  </script>
+  
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Language" content="en">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  
+  <title>Installation | Basecoat</title>
+  <meta name="description" content="How to install and use Basecoat in your app."/>
+  <meta name="title" content="Installation | Basecoat">  
+  
+  <link rel="stylesheet" href="https://cdn.pages.zone9.cloud/basecoatui/v0.3.6/assets/styles.css">
+  
+  <script src="https://cdn.pages.zone9.cloud/basecoatui/v0.3.6/assets/js/basecoat.js" defer></script>
+  <script src="https://cdn.pages.zone9.cloud/basecoatui/v0.3.6/assets/js/command.js" defer></script>
+  <script src="https://cdn.pages.zone9.cloud/basecoatui/v0.3.6/assets/js/dropdown-menu.js" defer></script>
+  <script src="https://cdn.pages.zone9.cloud/basecoatui/v0.3.6/assets/js/popover.js" defer></script>
+  <script src="https://cdn.pages.zone9.cloud/basecoatui/v0.3.6/assets/js/select.js" defer></script>
+  <script src="https://cdn.pages.zone9.cloud/basecoatui/v0.3.6/assets/js/sidebar.js" defer></script>
+  <script src="https://cdn.pages.zone9.cloud/basecoatui/v0.3.6/assets/js/tabs.js" defer></script>
+  <script src="https://cdn.pages.zone9.cloud/basecoatui/v0.3.6/assets/js/toast.js" defer></script>
+
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/django.min.js"></script>
+
+  <script>
+    const highlight = () => {
+      if (!window.hljs) return;
+      document
+        .querySelectorAll('pre code:not([data-highlighted]), code.highlight:not([data-highlighted])')
+        .forEach(el => hljs.highlightElement(el));
+    };
+
+    if (!window._hljsInit) {
+      window._hljsInit = true;
+      document.addEventListener('DOMContentLoaded', highlight);
+      document.addEventListener('htmx:afterSwap', highlight);
+    }
+  </script>
+  <script>
+    document.addEventListener('htmx:historyRestore', () => {
+      if (window.basecoat) window.basecoat.initAll();
+    });
+  </script>
+  
+</head>
+<body>
+
+  {% include "layouts/sidebar.html" %}
+
+  <main id="content">
+    {% block header %}
+      {% include "layouts/header.html" %}
+    {% endblock %}
+    
+    <div class="p-4 md:p-6 xl:p-12">
+      {% block content %}{% endblock %}                      
+    </div>
+  </main>
+  
+  <div id="toaster" class="toaster "></div>
+
+</body>
+</html>
